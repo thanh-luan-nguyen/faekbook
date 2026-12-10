@@ -122,11 +122,11 @@ const Post: React.FC<PostType> = ({
       }
     }
   }, [photo.url])
-  const googleProxyURL =
-    'https://images1-focus-opensocial.googleusercontent.com/gadgets/proxy?container=focus&refresh=2592000&url='
+  const [photoFailed, setPhotoFailed] = useState(false)
   const renderPhoto = (
     <img
-      src={googleProxyURL + encodeURIComponent(photo.url)}
+      src={photo.url}
+      onError={() => setPhotoFailed(true)}
       alt='post-avatar'
       className='post-photo'
       ref={imgRef}
@@ -196,7 +196,7 @@ const Post: React.FC<PostType> = ({
 
       <main id='content'>{content}</main>
 
-      {photo.url && <div id='post-photo'>{renderPhoto}</div>}
+      {photo.url && !photoFailed && <div id='post-photo'>{renderPhoto}</div>}
 
       <div id='num-likes-cmts'>
         <div className='likes'>

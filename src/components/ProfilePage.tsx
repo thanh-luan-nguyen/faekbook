@@ -71,12 +71,6 @@ const ProfilePage: React.FC<any> = () => {
       setUserInfo(userInfo)
     })
     Storage.updatePhotoURL(userID, setUserAvatarURL, setCoverImageURL)
-    // * SET USER PHOTO/
-    const fileRef = ref(storage, `users/${userID}/avatar`)
-    getDownloadURL(fileRef)
-      .then(url => setUserAvatarURL(url))
-      .catch(e => console.log(e))
-    // * SET USER PHOTO END/
   }, [userID])
 
   //*! RENDER POSTS START */
@@ -128,14 +122,9 @@ const ProfilePage: React.FC<any> = () => {
       setBgGradient(color)
     }
   }, [isUserSignedIn])
-  const googleProxyURL =
-    'https://images1-focus-opensocial.googleusercontent.com/gadgets/proxy?container=focus&refresh=2592000&url='
-  //? proxy server produces a more liberal CORS policy */
-  const userCover = googleProxyURL + encodeURIComponent(userCoverImgURL)
-  const defaultCover = googleProxyURL + encodeURIComponent(defaultCoverImage)
   const renderCoverPhoto = (
     <img
-      src={userCoverImgURL ? userCover : defaultCover}
+      src={userCoverImgURL || defaultCoverImage}
       alt=''
       crossOrigin='anonymous'
       id='get-dominant-clr'
