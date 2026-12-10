@@ -7,7 +7,8 @@ import {
   signInWithEmailAndPassword,
   signOut,
 } from 'firebase/auth'
-import { getStorage, ref, getDownloadURL } from 'firebase/storage'
+import { getStorage } from 'firebase/storage'
+import { generatedAvatar } from './utils/defaultPhotos'
 import { PostType, User } from './types/types'
 
 const app = initializeApp({
@@ -91,9 +92,6 @@ export class DB {
       const likes = p.data()?.likes
       const likesUserIDs = likes.map((like: any) => like.userID)
 
-      const avatarURL = await getDownloadURL(
-        ref(storage, `users/${liker}/avatar`)
-      )
       const userSnapshot = await getDoc(doc(db, 'users', liker))
       const user = userSnapshot?.data()
 
@@ -102,7 +100,7 @@ export class DB {
         : likes.push({
             userID: liker,
             full_name: `${user?.first_name} ${user?.last_name}`,
-            avatarURL: avatarURL,
+            avatarURL: generatedAvatar(`${user?.first_name} ${user?.last_name}`),
           })
       updateDoc(doc(db, collection, liked), { likes: likes })
     })
@@ -110,24 +108,18 @@ export class DB {
 }
 
 export class Storage {
+  // Avatars are generated from the user's name (Firebase Storage is unavailable).
   static updatePhotoURL(
     uid: string,
     setAvatarURL: any,
     setCoverImageURL?: any
   ) {
-    const avatarRef = ref(storage, `users/${uid}/avatar`)
-    const coverImageRef = ref(storage, `users/${uid}/cover_image`)
-    getDownloadURL(avatarRef)
-      .then(url => {
-        setAvatarURL(url)
+    getDoc(doc(db, 'users', uid))
+      .then(snap => {
+        const u = snap.data()
+        setAvatarURL(generatedAvatar(`${u?.first_name ?? ''} ${u?.last_name ?? ''}`))
       })
-      .catch(e => {
-        console.log(e)
-        setAvatarURL(null)
-      })
-    setCoverImageURL &&
-      getDownloadURL(coverImageRef)
-        .then(url => setCoverImageURL(url))
-        .catch(e => console.log(e))
+      .catch(() => setAvatarURL(null))
+    setCoverImageURL && setCoverImageURL(null)
   }
 }
