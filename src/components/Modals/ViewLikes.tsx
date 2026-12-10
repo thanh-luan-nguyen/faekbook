@@ -1,3 +1,4 @@
+import { generatedAvatar } from '../../utils/defaultPhotos'
 import { useContext, useEffect, useRef, useState } from 'react'
 import Context from '../../utils/Context'
 import styled from 'styled-components'
@@ -29,7 +30,7 @@ const ViewLikes: React.FC<{
       <div id='user' key={like.userID}>
         <Link to={`/faekbook/${like.userID}`}>
           <div className='avatar'>
-            <img src={like.avatarURL} alt='avatar' className='image' />
+            <img src={generatedAvatar(like.full_name)} alt='avatar' className='image' />
             <BlueBgLikeIcon />
           </div>
           <span>{like.full_name}</span>
