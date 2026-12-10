@@ -1,21 +1,21 @@
 {
   "files": {
-    "main.css": "/faekbook/static/css/main.28cf8577.chunk.css",
-    "main.js": "/faekbook/static/js/main.906192ea.chunk.js",
-    "main.js.map": "/faekbook/static/js/main.906192ea.chunk.js.map",
+    "main.css": "/faekbook/static/css/main.f4826863.chunk.css",
+    "main.js": "/faekbook/static/js/main.7d28b018.chunk.js",
+    "main.js.map": "/faekbook/static/js/main.7d28b018.chunk.js.map",
     "runtime-main.js": "/faekbook/static/js/runtime-main.5c881d7b.js",
     "runtime-main.js.map": "/faekbook/static/js/runtime-main.5c881d7b.js.map",
-    "static/js/2.6aadc928.chunk.js": "/faekbook/static/js/2.6aadc928.chunk.js",
-    "static/js/2.6aadc928.chunk.js.map": "/faekbook/static/js/2.6aadc928.chunk.js.map",
+    "static/js/2.51969aa6.chunk.js": "/faekbook/static/js/2.51969aa6.chunk.js",
+    "static/js/2.51969aa6.chunk.js.map": "/faekbook/static/js/2.51969aa6.chunk.js.map",
     "index.html": "/faekbook/index.html",
-    "static/css/main.28cf8577.chunk.css.map": "/faekbook/static/css/main.28cf8577.chunk.css.map",
-    "static/js/2.6aadc928.chunk.js.LICENSE.txt": "/faekbook/static/js/2.6aadc928.chunk.js.LICENSE.txt",
-    "static/js/main.906192ea.chunk.js.LICENSE.txt": "/faekbook/static/js/main.906192ea.chunk.js.LICENSE.txt"
+    "static/css/main.f4826863.chunk.css.map": "/faekbook/static/css/main.f4826863.chunk.css.map",
+    "static/js/2.51969aa6.chunk.js.LICENSE.txt": "/faekbook/static/js/2.51969aa6.chunk.js.LICENSE.txt",
+    "static/js/main.7d28b018.chunk.js.LICENSE.txt": "/faekbook/static/js/main.7d28b018.chunk.js.LICENSE.txt"
   },
   "entrypoints": [
     "static/js/runtime-main.5c881d7b.js",
-    "static/js/2.6aadc928.chunk.js",
-    "static/css/main.28cf8577.chunk.css",
-    "static/js/main.906192ea.chunk.js"
+    "static/js/2.51969aa6.chunk.js",
+    "static/css/main.f4826863.chunk.css",
+    "static/js/main.7d28b018.chunk.js"
   ]
 }
